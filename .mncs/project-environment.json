@@ -1,0 +1,16 @@
+{
+  "name": "mncs-signal-project-environment",
+  "working_checkout": "current",
+  "workspace_scope": {
+    "kind": "workspace",
+    "repositories": ["mncs-signal"]
+  },
+  "intent": {
+    "goal": "Maintain the MNCS Signal project and keep its declared CI and Environment integration current.",
+    "repositories": ["mncs-signal"],
+    "constraints": [
+      "Preserve the pinned MNCS family dependency revisions unless compatibility evidence requires a deliberate update.",
+      "Keep the numerical oracle independent from the MNCS implementation."
+    ]
+  }
+}
