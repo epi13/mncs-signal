@@ -8,7 +8,50 @@
     "provides": [
       {"contract": "sampled-signal-dsp", "version": "0.1", "kind": "mncs-library", "stability": "experimental", "fingerprint_sources": ["mncs/signal/"]}
     ],
-    "consumes": [],
+    "consumes": [
+      {
+        "contract": "mncs-language.source-profile",
+        "envelope": {"op": "compatible-minor", "version": "0.18"},
+        "required": true,
+        "scope": "CI test path",
+        "evidence_refs": [".github/workflows/ci.yml", "scripts/signal_check.py"]
+      },
+      {
+        "contract": "mncs-language.compiler-runtime",
+        "envelope": {"op": "any"},
+        "required": true,
+        "scope": "CI test path",
+        "evidence_refs": [".github/workflows/ci.yml", "scripts/signal_check.py"]
+      },
+      {
+        "contract": "mncs-math.math-library",
+        "envelope": {"op": "any"},
+        "required": true,
+        "scope": "CI test path",
+        "evidence_refs": [".github/workflows/ci.yml", "scripts/signal_check.py"]
+      },
+      {
+        "contract": "mncs-numerics.numeric-primitives",
+        "envelope": {"op": "any"},
+        "required": true,
+        "scope": "CI test path",
+        "evidence_refs": [".github/workflows/ci.yml", "scripts/signal_check.py"]
+      },
+      {
+        "contract": "mncs-numerics.numeric-algorithms",
+        "envelope": {"op": "any"},
+        "required": true,
+        "scope": "CI test path",
+        "evidence_refs": [".github/workflows/ci.yml", "scripts/signal_check.py"]
+      },
+      {
+        "contract": "mncs-test.test-provider",
+        "envelope": {"op": "any"},
+        "required": true,
+        "scope": "CI test path",
+        "evidence_refs": [".github/workflows/ci.yml", "scripts/signal_check.py"]
+      }
+    ],
     "tests": [{"test": "signal-boundary", "covers": ["sampled-signal-dsp"], "obligation": "self", "command": {"argv": ["python3", "scripts/signal_check.py"], "timeout_seconds": 1800}}]
   }
 ,

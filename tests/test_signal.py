@@ -10,6 +10,7 @@ Nothing here needs an executor.
 from __future__ import annotations
 
 import json
+import re
 import struct
 import sys
 import tempfile
@@ -67,3 +68,27 @@ def test_agreement_comparison_is_strict() -> None:
     b = [{"float": {"bits": 2, "type": {"bits": 64}}}]
     assert json.dumps(a, sort_keys=True) != json.dumps(b, sort_keys=True)
     assert json.dumps(a, sort_keys=True) == json.dumps(a, sort_keys=True)
+
+
+def test_ci_dependencies_have_manifest_contracts() -> None:
+    root = Path(__file__).resolve().parents[1]
+    manifest = json.loads((root / ".mncs" / "project.json").read_text())
+    ci_repositories = set(re.findall(
+        r"^\s*repository:\s*epi13/([A-Za-z0-9_-]+)\s*$",
+        (root / ".github" / "workflows" / "ci.yml").read_text(),
+        flags=re.MULTILINE,
+    ))
+    test_contracts = manifest["contracts"]["consumes"]
+    declared_ci_repositories = {
+        dependency["contract"].split(".", 1)[0]
+        for dependency in test_contracts
+        if dependency.get("scope") == "CI test path"
+    }
+
+    assert ci_repositories == declared_ci_repositories
+    assert all(dependency["required"] for dependency in test_contracts)
+    assert all(
+        ".github/workflows/ci.yml" in dependency["evidence_refs"]
+        and "scripts/signal_check.py" in dependency["evidence_refs"]
+        for dependency in test_contracts
+    )
