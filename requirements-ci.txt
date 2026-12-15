@@ -1,0 +1,4 @@
+# Pinned host-side oracle and CI-only validation tools.
+numpy==2.4.2
+pytest==8.4.2
+ruff==0.16.5
